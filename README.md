@@ -140,3 +140,11 @@ Or build locally and upload: `pnpm build:web && npx wrangler pages deploy apps/w
 
 Next (v1.1): stages 7–8, exercises 7–10, reading room, Cyrillic → Persian converter, offline service worker.
 Then (v2): reading Russian signs, Google sign-in, shareable certificate.
+
+## Lexicon
+
+`content/lexicon/<topic>.tsv` is the big Cyrillic ↔ Persian dictionary: `cyrillic<TAB>persian[<TAB>meaning in Iranian Persian]`.
+The Persian column is the spelling, the optional third column the Iranian-Persian meaning when it differs.
+Every entry is **unverified, written by Claude** until a Tajik speaker confirms it. `pnpm content:validate` checks the
+alphabet, Arabic-vs-Persian letters and conflicting spellings. The converter loads it on demand as its own chunk; hand-written
+common words, lesson words and stories take priority over it.

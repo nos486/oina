@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { buildTranslitDict, cyrillicToPersian, type TranslitToken } from '@oina/engine';
 import { useContent } from '../state/content';
 import { Card, Page } from '../components/ui';
@@ -8,6 +8,7 @@ import { readingWordPairs } from '../lib/readings';
 import { storyWordPairs } from '../lib/stories';
 import { LetterBreakdown } from '../components/LetterBreakdown';
 import { storage } from '../lib/storage';
+import { loadLexiconPairs } from '../lib/lexicon';
 
 const DRAFT_KEY = 'converter:draft';
 /** Tajik letters most keyboards lack. */
@@ -49,9 +50,13 @@ export function ConverterPage() {
   const [copied, setCopied] = useState(false);
   const area = useRef<HTMLTextAreaElement>(null);
 
+  const [lexicon, setLexicon] = useState<[string, string][]>([]);
+  useEffect(() => {
+    loadLexiconPairs().then(setLexicon).catch(() => undefined);
+  }, []);
   const dict = useMemo(
-    () => buildTranslitDict(index.words.filter((w) => w.lang === 'tg').map((w) => [w.cyrillic, w.persian] as [string, string]), [...readingWordPairs(), ...storyWordPairs()]),
-    [index],
+    () => buildTranslitDict(lexicon, index.words.filter((w) => w.lang === 'tg').map((w) => [w.cyrillic, w.persian] as [string, string]), [...readingWordPairs(), ...storyWordPairs()]),
+    [index, lexicon],
   );
   const tokens = useMemo(() => cyrillicToPersian(text, dict), [text, dict]);
   const output = tokens.map((t) => t.out).join('');

@@ -10,3 +10,4 @@ export * from './gamification.js';
 export * from './practice.js';
 export * from './translit.js';
 export * from './stories.js';
+export * from './lexicon.js';
