@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { ChoiceQuestion, Response } from '@oina/engine';
 import { Cyr } from '../components/Cyr';
+import { n } from '../lib/format';
 
 const TITLES: Record<ChoiceQuestion['type'], string> = {
   letterToSound: 'این حرف کدام حرف فارسی است؟',
@@ -56,7 +57,7 @@ export function ChoiceExercise({
                       : 'border-line bg-surface'
               }`}
             >
-              <span className="absolute top-1.5 right-2 text-xs text-muted">{i + 1}</span>
+              <span className="absolute top-1.5 right-2 text-xs text-muted">{n(i + 1)}</span>
               {o.script === 'cyr' ? <Cyr className="text-3xl font-bold">{o.label}</Cyr> : <span className="text-2xl font-bold">{o.label}</span>}
               {o.note && <span className="mt-1 block text-xs text-muted">{o.note}</span>}
             </button>

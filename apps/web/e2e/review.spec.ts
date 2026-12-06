@@ -10,9 +10,12 @@ async function answerBlindly(page: Page, finished: RegExp) {
     const tile = page.locator('[aria-label="کلمه‌ی ساخته‌شده"] + div button:enabled').first();
     await expect(radio.or(tile)).toBeVisible();
     if (await radio.isVisible()) await radio.click();
-    else await tile.click();
-    await page.getByRole('button', { name: 'بررسی' }).click();
-    await page.getByRole('button', { name: 'ادامه' }).click();
+    else {
+      await tile.click();
+      await page.getByRole('button', { name: 'بررسی' }).click();
+    }
+    await expect(page.getByRole('status')).toBeVisible();
+    await page.getByRole('button', { name: 'ادامه' }).click().catch(() => undefined);
   }
   await expect(page.getByText(finished).first()).toBeVisible();
 }
@@ -28,7 +31,7 @@ test('the path has review nodes between lessons and asks for a review when one i
   await page.getByRole('link', { name: 'شروع مرور' }).click();
   await expect(page).toHaveURL(/\/checkpoint\/review-s1-1$/);
   await page.getByRole('button', { name: 'شروع مرور' }).click();
-  await expect(page.getByRole('button', { name: 'بررسی' })).toBeVisible();
+  await expect(page.getByRole('radio').first()).toBeVisible();
 });
 
 test('the general exam asks 20 questions once each and saves the score', async ({ page }) => {

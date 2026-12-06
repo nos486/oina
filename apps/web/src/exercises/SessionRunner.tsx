@@ -5,6 +5,7 @@ import { answer, applyAnswer, isTestMode, currentQuestion, gainHeart, loseHeart,
 import { Button, ProgressBar } from '../components/ui';
 import { Hoopoe } from '../components/Hoopoe';
 import { Cyr } from '../components/Cyr';
+import { ReportButton } from '../components/ReportButton';
 import { fxCorrect, fxWrong } from '../lib/fx';
 import { n } from '../lib/format';
 import { progressStore, useProgress } from '../state/progress';
@@ -22,6 +23,12 @@ interface Props {
   initialState?: SessionState;
   /** Called after every answer with the new state (used to save the lesson for later). */
   onProgress?: (s: SessionState) => void;
+}
+
+/** A one-line description of what the learner saw, for the report. */
+function describeQuestion(q: Question, correctAnswer: string): string {
+  const prompt = q.type === 'match' ? q.pairs.map((p) => `${p.cyr}=${p.fa}`).join(' ') : q.prompt.text;
+  return `${q.type}: ${prompt} → ${correctAnswer}`;
 }
 
 const PRAISE = ['درست است!', 'آفرین!', 'عالی!', 'دقیقاً!', 'ایول!', 'همین است!'];
@@ -79,16 +86,28 @@ export function SessionRunner({ mode, questions, level, ctx, onComplete, initial
       if (e.key !== 'Enter') return;
       e.preventDefault();
       if (feedback) next();
-      else if (response) submit(response);
+      else if (response && q?.type === 'buildWord') submit(response);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [feedback, response, next, submit]);
 
-  const onChoice = useCallback((r: Response | null, id: string | null) => {
-    setResponse(r);
-    setSelected(id);
-  }, []);
+  // A tap on a choice checks it right away (no separate «بررسی» tap).
+  const onChoice = useCallback(
+    (r: Response | null, id: string | null) => {
+      setResponse(r);
+      setSelected(id);
+      if (r) submit(r);
+    },
+    [submit],
+  );
+
+  // A correct answer moves on by itself after a moment; the «ادامه» button still works sooner.
+  useEffect(() => {
+    if (!feedback?.grade.correct) return;
+    const t = window.setTimeout(next, 1100);
+    return () => window.clearTimeout(t);
+  }, [feedback, next]);
 
   if (outOfHearts) {
     const minutes = Math.ceil((nextHeartIn(progress, new Date()) ?? 0) / 60000);
@@ -106,7 +125,7 @@ export function SessionRunner({ mode, questions, level, ctx, onComplete, initial
   }
 
   if (!q) return null;
-  const checkDisabled = !response || q.type === 'match';
+  const needsCheck = q.type === 'buildWord';
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-[720px] flex-col px-4 pt-3">
@@ -149,16 +168,19 @@ export function SessionRunner({ mode, questions, level, ctx, onComplete, initial
               </p>
             )}
             {q.tip && !feedback.grade.correct && <p className="mb-3 text-sm text-muted">{q.tip}</p>}
+            <div className="mt-1"><ReportButton refId={`question:${q.id}`} text={describeQuestion(q, feedback.grade.correctAnswer)} /></div>
             <Button variant={feedback.grade.correct ? 'good' : 'bad'} className="mt-2 w-full" onClick={next} autoFocus>
               ادامه
             </Button>
           </div>
         ) : (
-          <div className="border-t-2 border-line bg-bg px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            <Button className="w-full" disabled={checkDisabled} onClick={() => response && submit(response)}>
-              بررسی
-            </Button>
-          </div>
+          needsCheck && (
+            <div className="border-t-2 border-line bg-bg px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <Button className="w-full" disabled={!response} onClick={() => response && submit(response)}>
+                بررسی
+              </Button>
+            </div>
+          )
         )}
       </div>
     </div>

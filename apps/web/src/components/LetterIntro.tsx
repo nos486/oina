@@ -1,3 +1,4 @@
+import { n } from '../lib/format';
 import type { Letter } from '@oina/shared';
 import { useContent } from '../state/content';
 import { Button, ProgressBar } from './ui';
@@ -15,7 +16,7 @@ export function LetterIntro({ letter, step, total, onNext, onExit }: { letter: L
         <button type="button" aria-label="خروج" onClick={onExit} className="text-2xl text-muted">✕</button>
         <ProgressBar value={(step - 1) / (total + 1)} />
       </div>
-      <p className="mb-2 text-sm text-muted">حرف تازه {step} از {total}</p>
+      <p className="mb-2 text-sm text-muted">حرف تازه {n(step)} از {n(total)}</p>
       <div className="animate-pop flex flex-1 flex-col items-center gap-5 rounded-3xl border-2 border-line bg-surface p-6 text-center">
         <span className={`rounded-full px-3 py-1 text-sm font-bold text-white ${cat.bg}`}>{cat.labelFa}</span>
         <Cyr className={`text-[6rem] leading-none font-bold ${cat.color}`}>{letter.upper} {letter.lower}</Cyr>

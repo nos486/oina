@@ -32,9 +32,10 @@ describe('review checkpoints', () => {
       expect(i).toBeLessThan(stage.lessons.length - 1);
       expect(cp.recentLessonIds).toHaveLength(2);
     }
-    // A five-lesson stage gets two.
-    const five = idx.stages.find((s) => s.lessons.length === 5)!;
-    expect(cps.filter((c) => c.stageId === five.id)).toHaveLength(2);
+    // A stage gets one checkpoint per two lessons, but none right before its test.
+    for (const stage of idx.stages) {
+      expect(cps.filter((c) => c.stageId === stage.id)).toHaveLength(Math.max(0, Math.floor((stage.lessons.length - 1) / 2)));
+    }
   });
 
   it('ask mostly about older lessons and only use letters taught so far', () => {

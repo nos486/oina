@@ -2,7 +2,7 @@ import { Hono, type Context, type MiddlewareHandler } from 'hono';
 import type {
   AdminStats, AuthUser, ChangePasswordRequest, LoginRequest, LoginResponse, MeResponse, ProgressResponse, RegisterRequest, Role,
 } from '@oina/shared';
-import { MIN_PASSWORD_LENGTH, USERNAME_RE } from '@oina/shared';
+import { MAX_REPORT_NOTE, MAX_REPORT_REF, MAX_REPORT_TEXT, MIN_PASSWORD_LENGTH, USERNAME_RE } from '@oina/shared';
 import { mergeProgress, normalizeProgress } from '@oina/engine';
 import { bundle, CONTENT_VERSION } from '../content.js';
 import { Repo, toAuthUser, type UserRow } from '../db/repo.js';
@@ -136,11 +136,36 @@ progress.put('/', async (c) => {
   return c.json({ progress: merged, updatedAt } satisfies ProgressResponse, 200, noStore);
 });
 
+// ---------- /reports ----------
+
+export const reports = new Hono<Env>();
+reports.use('*', withDb);
+/** Anyone may report a wrong item; the text is length-limited and only shown to admins as plain text. */
+reports.post('/', async (c) => {
+  const body = (await c.req.json().catch(() => null)) as { ref?: unknown; text?: unknown; note?: unknown } | null;
+  const ref = typeof body?.ref === 'string' ? body.ref.trim() : '';
+  const text = typeof body?.text === 'string' ? body.text.trim() : '';
+  const note = typeof body?.note === 'string' ? body.note.trim() : '';
+  if (!ref || !text || ref.length > MAX_REPORT_REF || text.length > MAX_REPORT_TEXT || note.length > MAX_REPORT_NOTE) {
+    return c.json({ error: 'invalid report' }, 400);
+  }
+  await c.get('repo').addReport({ ref, text, note: note || undefined });
+  return c.json({ ok: true }, 201, noStore);
+});
+
 // ---------- /admin ----------
 
 export const admin = new Hono<Env>();
 // Without D1 nobody can sign in, so admin routes are closed.
 admin.use('*', withDb, requireRole('admin'));
+
+admin.get('/reports', async (c) => c.json({ reports: await c.get('repo').listReports() }, 200, noStore));
+admin.delete('/reports/:id', async (c) => {
+  const id = Number(c.req.param('id'));
+  if (!Number.isInteger(id)) return c.json({ error: 'bad id' }, 400);
+  await c.get('repo').deleteReport(id);
+  return c.json({ ok: true }, 200, noStore);
+});
 
 admin.get('/stats', async (c) => {
   const repo = c.get('repo');

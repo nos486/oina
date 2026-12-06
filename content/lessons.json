@@ -104,7 +104,16 @@
       "ravon",
       "khovar",
       "khar",
-      "sarv",
+      "sarv"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s2-l2-2",
+    "stageId": 2,
+    "titleFa": "نو و خانه (۲)",
+    "newLetters": [],
+    "words": [
       "korvon",
       "takht",
       "sokht",
@@ -135,7 +144,16 @@
       "sutun",
       "nomus",
       "rustam",
-      "tus",
+      "tus"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s2-l3-2",
+    "stageId": 2,
+    "titleFa": "سرخ و خرما (۲)",
+    "newLetters": [],
+    "words": [
       "khurus",
       "surat",
       "sukhan",
@@ -194,7 +212,16 @@
       "daraht",
       "modar",
       "dukhtar",
-      "bobo",
+      "bobo"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l1-2",
+    "stageId": 3,
+    "titleFa": "باد و آب (۲)",
+    "newLetters": [],
+    "words": [
       "dandon",
       "khurd",
       "sabr",
@@ -206,7 +233,16 @@
       "boron",
       "kabutar",
       "sabad",
-      "khub",
+      "khub"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l1-3",
+    "stageId": 3,
+    "titleFa": "باد و آب (۳)",
+    "newLetters": [],
+    "words": [
       "bad-evil",
       "durust",
       "omadan",
@@ -218,7 +254,16 @@
       "seb",
       "dar",
       "andak",
-      "maktab",
+      "maktab"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l1-4",
+    "stageId": 3,
+    "titleFa": "باد و آب (۴)",
+    "newLetters": [],
+    "words": [
       "dars",
       "bemor",
       "bemorkhona",
@@ -253,7 +298,16 @@
       "palos",
       "padar",
       "bulbul",
-      "asp",
+      "asp"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l2-2",
+    "stageId": 3,
+    "titleFa": "لب و پل (۲)",
+    "newLetters": [],
+    "words": [
       "kalon",
       "olam",
       "pand",
@@ -284,7 +338,16 @@
       "toza",
       "garm",
       "sabz",
-      "gul",
+      "gul"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l3-2",
+    "stageId": 3,
+    "titleFa": "زبان و بازار (۲)",
+    "newLetters": [],
+    "words": [
       "buzurg",
       "zard",
       "gandum",
@@ -293,7 +356,16 @@
       "buz",
       "ozod",
       "gulzor",
-      "gardan",
+      "gardan"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l3-3",
+    "stageId": 3,
+    "titleFa": "زبان و بازار (۳)",
+    "newLetters": [],
+    "words": [
       "zonu",
       "angur",
       "zardolu",
@@ -320,10 +392,18 @@
       "zinda",
       "khirs",
       "sim",
-      "bukhoro",
       "oina",
       "pisar",
-      "nazdik",
+      "nazdik"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l4-2",
+    "stageId": 3,
+    "titleFa": "دل و کتاب (۲)",
+    "newLetters": [],
+    "words": [
       "zamin",
       "libos",
       "panir",
@@ -332,7 +412,16 @@
       "zimiston",
       "tobiston",
       "didor",
-      "dilbar",
+      "dilbar"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s3-l4-3",
+    "stageId": 3,
+    "titleFa": "دل و کتاب (۳)",
+    "newLetters": [],
+    "words": [
       "ilm",
       "pindor",
       "sina",
@@ -340,7 +429,8 @@
       "kitobkhona",
       "bist",
       "pomir",
-      "ibni-sino"
+      "ibni-sino",
+      "bukhoro"
     ],
     "exercises": [],
     "miniReading": {
@@ -366,7 +456,16 @@
       "shom",
       "sheroz",
       "safed",
-      "shamol",
+      "shamol"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s4-l1-2",
+    "stageId": 4,
+    "titleFa": "کفش و شب (۲)",
+    "newLetters": [],
+    "words": [
       "fardo",
       "shumo",
       "shukufa",
@@ -376,7 +475,16 @@
       "shona",
       "shikor",
       "guftan",
-      "raftan",
+      "raftan"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s4-l1-3",
+    "stageId": 4,
+    "titleFa": "کفش و شب (۳)",
+    "newLetters": [],
+    "words": [
       "giriftan",
       "navishtan",
       "nishastan",
@@ -386,7 +494,16 @@
       "fasl",
       "fikr",
       "sharm",
-      "shamsher",
+      "shamsher"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s4-l1-4",
+    "stageId": 4,
+    "titleFa": "کفش و شب (۴)",
+    "newLetters": [],
+    "words": [
       "ravshan",
       "mush",
       "khush",
@@ -396,7 +513,16 @@
       "musofir",
       "shirin",
       "tashakkur",
-      "osh",
+      "osh"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s4-l1-5",
+    "stageId": 4,
+    "titleFa": "کفش و شب (۵)",
+    "newLetters": [],
+    "words": [
       "oshkhona",
       "bubakhshed",
       "khush-omaded",
@@ -505,7 +631,16 @@
       "moh",
       "bahor",
       "mehmon",
-      "mehr",
+      "mehr"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l1-2",
+    "stageId": 5,
+    "titleFa": "جان و جهان (۲)",
+    "newLetters": [],
+    "words": [
       "hama",
       "har",
       "hech",
@@ -517,7 +652,16 @@
       "javob",
       "joy",
       "jigar",
-      "juft",
+      "juft"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l1-3",
+    "stageId": 5,
+    "titleFa": "جان و جهان (۳)",
+    "newLetters": [],
+    "words": [
       "panj",
       "birinj",
       "ranj",
@@ -529,7 +673,16 @@
       "janub",
       "pagoh",
       "begoh",
-      "donishgoh",
+      "donishgoh"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l1-4",
+    "stageId": 5,
+    "titleFa": "جان و جهان (۴)",
+    "newLetters": [],
+    "words": [
       "rahmat",
       "marhamat",
       "mehmonkhona",
@@ -561,7 +714,16 @@
       "qoshuq",
       "haq",
       "qalb",
-      "qadr",
+      "qadr"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l2-2",
+    "stageId": 5,
+    "titleFa": "قند و قلم (۲)",
+    "newLetters": [],
+    "words": [
       "qoida",
       "qasr",
       "qishloq",
@@ -590,7 +752,16 @@
       "ghor",
       "gharb",
       "ghuncha",
-      "ghizo",
+      "ghizo"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l3-2",
+    "stageId": 5,
+    "titleFa": "باغ (۲)",
+    "newLetters": [],
+    "words": [
       "gholib",
       "tigh",
       "maghz",
@@ -618,7 +789,16 @@
       "chi",
       "zindagi",
       "sabzi",
-      "mohii",
+      "mohii"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l4-2",
+    "stageId": 5,
+    "titleFa": "فارسی (۲)",
+    "newLetters": [],
+    "words": [
       "qavii",
       "sardii",
       "garmii",
@@ -650,7 +830,16 @@
       "nuuh",
       "duruugh",
       "duustii",
-      "kuudak",
+      "kuudak"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l5-2",
+    "stageId": 5,
+    "titleFa": "دوست (۲)",
+    "newLetters": [],
+    "words": [
       "kuuza",
       "kuur",
       "duukhtan",
@@ -662,7 +851,16 @@
       "khuurdan",
       "khuurok",
       "zuur",
-      "tuuy",
+      "tuuy"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s5-l5-3",
+    "stageId": 5,
+    "titleFa": "دوست (۳)",
+    "newLetters": [],
+    "words": [
       "buuy",
       "imruuz",
       "diruuz",
@@ -697,7 +895,16 @@
       "yod",
       "bisyor",
       "siyoh",
-      "yak",
+      "yak"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s6-l1-2",
+    "stageId": 6,
+    "titleFa": "یار و دریا (۲)",
+    "newLetters": [],
+    "words": [
       "yoftan",
       "yorii",
       "yoddosht",
@@ -706,7 +913,16 @@
       "piyoz",
       "biyo",
       "poyon",
-      "siyosat",
+      "siyosat"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s6-l1-3",
+    "stageId": 6,
+    "titleFa": "یار و دریا (۳)",
+    "newLetters": [],
+    "words": [
       "hamsoya",
       "hikoya",
       "yakh",
@@ -739,7 +955,16 @@
       "yunonii",
       "baze",
       "mamul",
-      "tarif",
+      "tarif"
+    ],
+    "exercises": []
+  },
+  {
+    "id": "s6-l2-2",
+    "stageId": 6,
+    "titleFa": "شعر و معنا (۲)",
+    "newLetters": [],
+    "words": [
       "sham",
       "jam",
       "man-a",

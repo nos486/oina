@@ -25,11 +25,13 @@ test('a new user finishes the first lesson on a 390px phone', async ({ page }) =
     const radio = page.getByRole('radio').first();
     const tile = page.locator('[aria-label="کلمه‌ی ساخته‌شده"] + div button:enabled').first();
     await expect(radio.or(tile)).toBeVisible();
-    if (await radio.isVisible()) await radio.click();
-    else await tile.click(); // a retry may come back as "build the word"
-    await page.getByRole('button', { name: 'بررسی' }).click();
+    if (await radio.isVisible()) await radio.click(); // a tap checks at once
+    else {
+      await tile.click(); // a retry may come back as "build the word"
+      await page.getByRole('button', { name: 'بررسی' }).click();
+    }
     await expect(page.getByRole('status')).toBeVisible();
-    await page.getByRole('button', { name: 'ادامه' }).click();
+    await page.getByRole('button', { name: 'ادامه' }).click().catch(() => undefined); // right answers also move on by themselves
   }
   await expect(page.getByText('درس تمام شد!')).toBeVisible();
   await expect(page.getByText('الان این کلمه‌ها را می‌توانی بخوانی:')).toBeVisible();
@@ -48,15 +50,14 @@ test('a new user finishes the first lesson on a 390px phone', async ({ page }) =
   expect(Object.keys(saved.items)).toContain('letter:n');
 });
 
-test('keyboard: 1–4 picks an option and Enter checks', async ({ page }) => {
+test('keyboard: 1–4 picks and checks an option, Enter continues', async ({ page }) => {
   await mockApi(page);
   await seedProgress(page, { onboarded: true, completedLessons: ['s1-l1'], lessonLevels: { 's1-l1': 1 } });
   await page.goto('/lesson/s1-l1');
   await expect(page.getByRole('radio').first()).toBeVisible();
   await page.keyboard.press('1');
-  await expect(page.getByRole('radio').first()).toHaveAttribute('aria-checked', 'true');
-  await page.keyboard.press('Enter');
   await expect(page.getByRole('status')).toBeVisible();
+  await page.keyboard.press('Enter');
 });
 
 test('alphabet hall shows all 35 letters', async ({ page }) => {
@@ -74,8 +75,8 @@ test('a lesson left halfway resumes from the same question', async ({ page }) =>
   for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'بعدی' }).click();
   for (let i = 0; i < 2; i++) {
     await page.getByRole('radio').first().click();
-    await page.getByRole('button', { name: 'بررسی' }).click();
-    await page.getByRole('button', { name: 'ادامه' }).click();
+    await page.getByRole('button', { name: 'ادامه' }).click().catch(() => undefined);
+    await expect(page.getByRole('status')).toHaveCount(0);
   }
   const before = await page.getByRole('progressbar').getAttribute('aria-valuenow');
   await page.getByRole('button', { name: 'خروج از درس' }).click();
@@ -83,7 +84,7 @@ test('a lesson left halfway resumes from the same question', async ({ page }) =>
   // The path offers to continue; the lesson opens on the same question without the intro cards.
   await expect(page.getByText('درس نیمه‌کاره')).toBeVisible();
   await page.getByRole('link', { name: 'ادامه بده' }).click();
-  await expect(page.getByRole('button', { name: 'بررسی' })).toBeVisible();
+  await expect(page.getByRole('radio').first()).toBeVisible();
   await expect(page.getByText(/حرف تازه/)).toHaveCount(0);
   expect(await page.getByRole('progressbar').getAttribute('aria-valuenow')).toBe(before);
 });

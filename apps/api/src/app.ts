@@ -3,7 +3,7 @@ import { cors } from 'hono/cors';
 import type { ApiError, StageSummary } from '@oina/shared';
 import { allReadings, bundle, CONTENT_VERSION } from './content.js';
 import type { AuthEnv } from './auth/providers.js';
-import { admin, auth, progress } from './auth/routes.js';
+import { admin, auth, progress, reports } from './auth/routes.js';
 
 export interface Env extends AuthEnv {
   ALLOWED_ORIGINS?: string;
@@ -30,7 +30,7 @@ app.use('/api/*', async (c, next) => {
   const allowed = (c.env?.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
   return cors({
     origin: (origin) => (origin && originAllowed(origin, allowed) ? origin : null),
-    allowMethods: ['GET', 'HEAD', 'OPTIONS', 'PUT', 'POST'],
+    allowMethods: ['GET', 'HEAD', 'OPTIONS', 'PUT', 'POST', 'DELETE'],
     allowHeaders: ['Content-Type', 'Authorization'],
     maxAge: DAY,
   })(c, next);
@@ -101,6 +101,7 @@ api.get('/dictionary', (c) =>
 
 api.route('/auth', auth);
 api.route('/progress', progress);
+api.route('/reports', reports);
 api.route('/admin', admin);
 
 app.route('/api/v1', api);

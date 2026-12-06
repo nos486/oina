@@ -58,4 +58,17 @@ export const MIGRATIONS: Migration[] = [
        VALUES ('u_admin', 'admin', 'admin', 'pbkdf2$100000$X5JeWXpRFJ8/bFkb1m5Ptg==$e2Kfc+CsOcoba9Pz4s7CksZWomBXgNVSIj4eLf/E6FM=', '["admin","user"]', 1)`,
     ],
   },
+  {
+    id: '0002_reports',
+    statements: [
+      // «این غلط است» reports from learners; reviewed on the admin page.
+      `CREATE TABLE IF NOT EXISTS reports (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        ref        TEXT NOT NULL,
+        text       TEXT NOT NULL,
+        note       TEXT,
+        created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+      )`,
+    ],
+  },
 ];

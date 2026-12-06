@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS: Settings = {
   track: 'tg',
   theme: 'system',
   fontScale: 1,
-  hearts: true,
+  hearts: false,
 };
 
 export function createProgress(now: Date = new Date()): Progress {

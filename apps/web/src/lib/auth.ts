@@ -3,7 +3,7 @@
  * and is sent as a Bearer token. Signing in is optional; the app works without an account.
  */
 import { useSyncExternalStore } from 'react';
-import type { AdminStats, AuthUser, LoginResponse, MeResponse, ProgressResponse } from '@oina/shared';
+import type { AdminStats, ReportRequest, ReportRow, AuthUser, LoginResponse, MeResponse, ProgressResponse } from '@oina/shared';
 import { API_BASE } from './config';
 import { storage } from './storage';
 
@@ -78,6 +78,9 @@ export const auth = {
   me: () => apiCall<MeResponse>('/auth/me'),
   changePassword: (currentPassword: string, newPassword: string) =>
     apiCall<{ ok: true }>('/auth/password', { method: 'POST', body: JSON.stringify({ currentPassword, newPassword }) }),
+  report: (r: ReportRequest) => apiCall<{ ok: true }>('/reports', { method: 'POST', body: JSON.stringify(r) }),
+  adminReports: () => apiCall<{ reports: ReportRow[] }>('/admin/reports'),
+  deleteReport: (id: number) => apiCall<{ ok: true }>(`/admin/reports/${id}`, { method: 'DELETE' }),
   adminStats: () => apiCall<AdminStats>('/admin/stats'),
   getProgress: () => apiCall<ProgressResponse>('/progress'),
   putProgress: (p: unknown, keepalive = false) => apiCall<ProgressResponse>('/progress', { method: 'PUT', body: JSON.stringify(p), keepalive }),

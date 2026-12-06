@@ -153,3 +153,19 @@ describe('tokens', () => {
     expect(res.headers.get('Access-Control-Allow-Headers')?.toLowerCase()).toContain('authorization');
   });
 });
+
+describe('reports', () => {
+  it('anyone can report; only admins read and clear them', async () => {
+    expect((await post('/api/v1/reports', { ref: 'question:x', text: 'нон = نون' })).status).toBe(201);
+    expect((await post('/api/v1/reports', { ref: '', text: 'x' })).status).toBe(400);
+    expect((await post('/api/v1/reports', { ref: 'a', text: 'x'.repeat(301) })).status).toBe(400);
+    expect((await req('/api/v1/admin/reports')).status).toBe(401);
+    const { token } = await login('admin', 'admin');
+    const list = (await (await req('/api/v1/admin/reports', bearer(token))).json()) as { reports: { id: number; ref: string }[] };
+    expect(list.reports).toHaveLength(1);
+    expect(list.reports[0]!.ref).toBe('question:x');
+    const del = await req(`/api/v1/admin/reports/${list.reports[0]!.id}`, { method: 'DELETE', ...bearer(token) });
+    expect(del.status).toBe(200);
+    expect(((await (await req('/api/v1/admin/reports', bearer(token))).json()) as { reports: unknown[] }).reports).toHaveLength(0);
+  });
+});
