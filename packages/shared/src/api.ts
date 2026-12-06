@@ -86,5 +86,25 @@ export interface AdminStats {
   recentUsers: AdminUserRow[];
 }
 
+/** POST /api/v1/reports: «این غلط است». `ref` is the item (e.g. "word:non" or "question:…"). */
+export interface ReportRequest {
+  ref: string;
+  /** What the user saw, e.g. "нон = نان". */
+  text: string;
+  note?: string;
+}
+
+export interface ReportRow {
+  id: number;
+  ref: string;
+  text: string;
+  note: string | null;
+  createdAt: string;
+}
+
+export const MAX_REPORT_REF = 120;
+export const MAX_REPORT_TEXT = 300;
+export const MAX_REPORT_NOTE = 500;
+
 export const USERNAME_RE = /^[a-z0-9_.-]{3,32}$/;
 export const MIN_PASSWORD_LENGTH = 6;

@@ -10,6 +10,7 @@ import { Page, ProgressBar } from '../components/ui';
 import { Cyr } from '../components/Cyr';
 import { Hoopoe } from '../components/Hoopoe';
 import { TodayCard } from '../components/TodayCard';
+import { DailyCard } from '../components/DailyCard';
 import { n, pct } from '../lib/format';
 
 /** Height of one step on the path; the connector line is drawn through the node centres. */
@@ -286,6 +287,7 @@ export function PathPage() {
         <aside className="lg:sticky lg:top-8 lg:order-last">
           <ContinueCard />
           <TodayCard />
+          <DailyCard />
         </aside>
         <div className="min-w-0">
           {open.map(renderStage)}

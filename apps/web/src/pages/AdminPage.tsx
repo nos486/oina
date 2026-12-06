@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import type { AdminStats } from '@oina/shared';
+import type { AdminStats, ReportRow } from '@oina/shared';
 import { auth, isAdmin, useSession } from '../lib/auth';
 import { Card, Page } from '../components/ui';
 import { Cyr } from '../components/Cyr';
@@ -10,12 +10,14 @@ import { n } from '../lib/format';
 export function AdminPage() {
   const session = useSession();
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [reports, setReports] = useState<ReportRow[]>([]);
   const [defaultPassword, setDefaultPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isAdmin(session)) return;
     auth.adminStats().then(setStats).catch(() => setError('آمار بارگیری نشد.'));
+    auth.adminReports().then((r) => setReports(r.reports)).catch(() => undefined);
     auth.me().then((m) => setDefaultPassword(m.defaultPassword)).catch(() => undefined);
   }, [session]);
 
@@ -73,6 +75,24 @@ export function AdminPage() {
                 </tbody>
               </table>
             </div>
+          </Card>
+          <Card className="mb-4">
+            <h2 className="mb-3 text-lg font-bold">گزارش‌های «این غلط است» ({n(reports.length)})</h2>
+            {reports.length === 0 && <p className="text-sm text-muted">گزارشی نیست.</p>}
+            <ul className="flex flex-col gap-2">
+              {reports.map((r) => (
+                <li key={r.id} className="flex items-start justify-between gap-3 rounded-xl bg-surface-2 px-3 py-2 text-sm">
+                  <span>
+                    <span className="block text-muted" dir="ltr">{r.ref}</span>
+                    <span dir="auto">{r.text}</span>
+                    {r.note && <span className="block text-muted">{r.note}</span>}
+                  </span>
+                  <button type="button" className="shrink-0 font-semibold text-primary" onClick={() => auth.deleteReport(r.id).then(() => setReports((x) => x.filter((y) => y.id !== r.id)))}>
+                    حل شد
+                  </button>
+                </li>
+              ))}
+            </ul>
           </Card>
           <Card>
             <h2 className="mb-1 text-lg font-bold">کلمه‌هایی که بازبینی می‌خواهند ({n(stats.needsReview.length)})</h2>

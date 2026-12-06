@@ -29,7 +29,7 @@ describe('self-migration', () => {
     const fresh = Object.create(db) as D1Database;
     await ensureMigrated(fresh, next);
     const { results } = await db.prepare(`SELECT id FROM _oina_migrations ORDER BY id`).all<{ id: string }>();
-    expect(results.map((r) => r.id)).toEqual(['0001_init', '9999_test']);
+    expect(results.map((r) => r.id)).toEqual(['0001_init', '0002_reports', '9999_test']);
   });
 
   it('a failing migration leaves nothing half-applied and retries later', async () => {

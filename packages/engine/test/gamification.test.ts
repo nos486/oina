@@ -27,7 +27,7 @@ describe('xp and streak', () => {
 
 describe('hearts', () => {
   it('lose one per mistake and refill one every 30 minutes', () => {
-    let p = createProgress(T0);
+    let p = { ...createProgress(T0), settings: { ...createProgress(T0).settings, hearts: true } };
     for (let i = 0; i < 5; i++) p = loseHeart(p, T0);
     expect(p.hearts.count).toBe(0);
     expect(canStartLesson(p, T0)).toBe(false);

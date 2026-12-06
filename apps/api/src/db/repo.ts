@@ -1,5 +1,5 @@
 /** All D1 access lives here, so routes stay small and the store can change later. */
-import type { AuthUser, Progress, Role } from '@oina/shared';
+import type { AuthUser, Progress, ReportRow, Role } from '@oina/shared';
 
 export interface UserRow {
   id: string;
@@ -127,5 +127,23 @@ export class Repo {
       .bind(userId, JSON.stringify(p), p.xp, p.completedLessons.length, now)
       .run();
     return now;
+  }
+
+  // ---------- reports ----------
+
+  async addReport(r: { ref: string; text: string; note?: string }): Promise<void> {
+    await this.db.prepare(`INSERT INTO reports (ref, text, note) VALUES (?, ?, ?)`).bind(r.ref, r.text, r.note ?? null).run();
+  }
+
+  async listReports(limit = 200): Promise<ReportRow[]> {
+    const { results } = await this.db
+      .prepare(`SELECT id, ref, text, note, created_at FROM reports ORDER BY id DESC LIMIT ?`)
+      .bind(limit)
+      .all<{ id: number; ref: string; text: string; note: string | null; created_at: string }>();
+    return results.map((r) => ({ id: r.id, ref: r.ref, text: r.text, note: r.note, createdAt: r.created_at }));
+  }
+
+  async deleteReport(id: number): Promise<void> {
+    await this.db.prepare(`DELETE FROM reports WHERE id = ?`).bind(id).run();
   }
 }
