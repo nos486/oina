@@ -2,7 +2,7 @@
 import type { Reading, Story } from '@oina/shared';
 import fs from 'node:fs';
 import path from 'node:path';
-import { bareWord, parseLexicon, splitWords, validateContent, validateLexicon } from '@oina/engine';
+import { bareWord, parseDaily, parseLexicon, splitWords, validateContent, validateDaily, validateLexicon } from '@oina/engine';
 import { CONTENT_DIR, loadBundle, readJson } from './lib/load-content.js';
 
 const bundle = loadBundle();
@@ -39,6 +39,8 @@ const lexicon = fs.existsSync(lexDir)
   ? fs.readdirSync(lexDir).filter((f) => f.endsWith('.tsv')).sort().flatMap((f) => parseLexicon(fs.readFileSync(path.join(lexDir, f), 'utf8'), f.replace(/\.tsv$/, '')))
   : [];
 issues.push(...validateLexicon(lexicon, bundle.letters.flatMap((l) => [l.upper, l.lower]).join('')));
+const dailyFile = path.join(CONTENT_DIR, 'daily.tsv');
+if (fs.existsSync(dailyFile)) issues.push(...validateDaily(parseDaily(fs.readFileSync(dailyFile, 'utf8')), bundle.letters.flatMap((l) => [l.upper, l.lower]).join('')));
 // A taught word must not be spelled differently in the lexicon.
 const lexByCyr = new Map(lexicon.map((e) => [e.cyr.toLowerCase(), e.fa]));
 for (const w of bundle.words) {
